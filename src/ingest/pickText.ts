@@ -11,7 +11,7 @@ export async function pickText(): Promise<IngestSource | null> {
   if (result.canceled || !result.assets?.[0]) return null;
 
   const uri = result.assets[0].uri;
-  const content = await FileSystem.readAsStringAsync(uri, { encoding: FileSystem.EncodingType.UTF8 });
+  const content = await FileSystem.readAsStringAsync(uri, { encoding: 'utf8' as any });
 
   return { kind: 'text', content };
 }

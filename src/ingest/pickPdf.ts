@@ -19,7 +19,7 @@ export async function pickPdf(): Promise<IngestSource | null> {
     throw new Error(`"${name}" is too large (max ~24 MB). Try splitting the PDF first.`);
   }
 
-  const base64 = await FileSystem.readAsStringAsync(uri, { encoding: FileSystem.EncodingType.Base64 });
+  const base64 = await FileSystem.readAsStringAsync(uri, { encoding: 'base64' as any });
 
   return { kind: 'pdf', base64 };
 }

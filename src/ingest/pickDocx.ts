@@ -24,7 +24,7 @@ export async function pickDocx(): Promise<IngestSource | null> {
   if (result.canceled || !result.assets?.[0]) return null;
 
   const uri = result.assets[0].uri;
-  const base64 = await FileSystem.readAsStringAsync(uri, { encoding: FileSystem.EncodingType.Base64 });
+  const base64 = await FileSystem.readAsStringAsync(uri, { encoding: 'base64' as any });
 
   try {
     const mammoth = require('mammoth');
